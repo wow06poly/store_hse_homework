@@ -4,3 +4,8 @@ logs/
 .venv/
 .DS_Store
 .user.yml
+.env
+jars/
+spark_check/check.log
+__pycache__/
+*.pyc
