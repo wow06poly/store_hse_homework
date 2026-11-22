@@ -58,3 +58,17 @@ erDiagram
 ## Lineage
 
 ![Граф lineage](docs/lineage.png)
+
+## Домашнее задание 2
+
+```bash
+docker compose -f compose.spark.yaml up -d --build
+bash spark_check/runner.sh 2026-03-06
+```
+
+Данные сохраняются в бакет `de-course` в MinIO:
+
+- `raw`
+- `staging`
+- `intermediate`
+- `marts`
