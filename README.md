@@ -63,8 +63,11 @@ erDiagram
 
 ```bash
 docker compose -f compose.spark.yaml up -d --build
-bash spark_check/runner.sh 2026-03-06
+bash spark_check/runner.sh
 ```
+
+По умолчанию проверяются даты `2026-03-05` и `2026-03-06`. Результаты запусков
+записываются в `spark_check/checks.log`.
 
 Данные сохраняются в бакет `de-course` в MinIO:
 

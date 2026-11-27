@@ -31,6 +31,7 @@ jdbc = dict(
     driver="org.postgresql.Driver",
 )
 
+# В таблице нет даты для инкремента, поэтому перечитываем все строки.
 query = """
     SELECT order_id
          , product_id

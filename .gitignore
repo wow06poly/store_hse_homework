@@ -7,5 +7,6 @@ logs/
 .env
 jars/
 spark_check/check.log
+spark_check/checks.log
 __pycache__/
 *.pyc

@@ -52,9 +52,11 @@ jdbc = dict(
 
 if sink_has_data(spark, PAYMENTS_PATH):
     where = f"""
-        WHERE (paid_at >= '{start_date}'::timestamp
-          AND paid_at < '{load_date}'::timestamp)
-           OR paid_at IS NULL
+        WHERE (
+            (paid_at >= '{start_date}'::timestamp
+             AND paid_at < '{load_date}'::timestamp)
+            OR paid_at IS NULL
+        )
     """
 else:
     where = ""
@@ -79,6 +81,7 @@ df_payments = (
 # paid_at IS NULL попадает в __HIVE_DEFAULT_PARTITION__ и перечитывается при каждом запуске.
 df_payments = df_payments.withColumn("paid_dt", F.to_date("paid_at"))
 
+# Dynamic overwrite сохраняет партиции за пределами окна.
 (
     df_payments.write
     .format("parquet")

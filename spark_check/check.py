@@ -1,6 +1,6 @@
 import argparse
 import os
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
@@ -83,6 +83,10 @@ assert stg_payments.columns == [
     "is_refund",
     "paid_dt",
 ]
+assert dict(stg_orders.dtypes)["ordered_at"] == "timestamp"
+assert dict(stg_orders.dtypes)["order_date"] == "date"
+assert dict(stg_orders.dtypes)["is_test_order"] == "boolean"
+assert dict(stg_payments.dtypes)["is_refund"] == "boolean"
 
 orders_window = orders.filter(
     (F.col("order_created_dt") >= start_date)
@@ -150,9 +154,11 @@ assert order_without_payment["is_confirmed"] is False
 
 returned_order = int_window.filter(F.col("order_id") == 107).first()
 if returned_order is not None:
+    refund_date = date(2026, 3, 5)
+    expected_refund = 700 if start_date <= refund_date < load_date else 0
     assert returned_order["paid_amount"] == 700
-    assert returned_order["refunded_amount"] == 700
-    assert returned_order["net_paid_amount"] == 0
+    assert returned_order["refunded_amount"] == expected_refund
+    assert returned_order["net_paid_amount"] == 700 - expected_refund
 
 fct_orders = read("marts/fct_orders")
 fct_window = fct_orders.filter(
